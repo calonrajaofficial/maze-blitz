@@ -136,7 +136,8 @@ def main():
         data = f.read()
     ans = solve(data)
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, name), "wb") as f:
+    stem, _ = os.path.splitext(name)          # "ex1-brief" dari "ex1-brief.in"
+    with open(os.path.join(out_dir, stem + ".out"), "wb") as f:
         f.write(ans.encode())
 
 
